@@ -2,6 +2,7 @@
 
 from typing import List, Optional
 from pydantic import BaseModel, HttpUrl, Field
+from .config import APIConfig
 
 
 class DownloadRequest(BaseModel):
@@ -22,7 +23,7 @@ class DownloadRequest(BaseModel):
         default=False, description="Whether to generate NFO metadata files"
     )
     output_format: str = Field(
-        default="m4a",
+        default_factory=APIConfig.get_default_format,
         description="Audio format for downloaded files",
         pattern="^(m4a|mp3)$",
     )
@@ -92,7 +93,7 @@ class DownloadStatus(BaseModel):
     completed_tracks: int = 0
     failed_tracks: int = 0
     output_directory: Optional[str] = None
-    output_format: str = "m4a"
+    output_format: str = Field(default_factory=APIConfig.get_default_format)
     bit_rate: Optional[int] = None
     error_message: Optional[str] = None
     started_at: Optional[str] = None

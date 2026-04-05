@@ -72,6 +72,32 @@ class ApiClient {
         }
     }
 
+    async getDefaultOutputFormat() {
+        try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 second timeout
+
+            const response = await fetch(`${this.apiUrl}/config/output_format`, {
+                signal: controller.signal,
+                method: 'GET',
+                mode: 'cors',
+                cache: 'no-cache'
+            });
+
+            clearTimeout(timeoutId);
+
+            if (response.ok) {
+                const data = await response.json();
+                return data.output_format || 'm4a';
+            } else {
+                return 'm4a';
+            }
+        } catch (error) {
+            console.warn('Could not fetch default output format, using fallback:', error);
+            return 'm4a';
+        }
+    }
+
     async getAppVersion() {
         try {
             const controller = new AbortController();

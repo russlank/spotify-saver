@@ -256,3 +256,9 @@ async def download_task(task_id: str, request: DownloadRequest):
 async def get_default_output_dir():
     """Returns the default value of the output directory."""
     return {"output_dir": APIConfig.get_output_dir()}
+
+
+@router.get("/config/output_format")
+async def get_default_output_format():
+    """Returns the default audio output format."""
+    return {"output_format": APIConfig.get_default_format()}

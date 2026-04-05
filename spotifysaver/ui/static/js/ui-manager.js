@@ -220,6 +220,19 @@ class UIManager {
         }
     }
 
+    async setDefaultOutputFormat(defaultFormat) {
+        const formatSelect = document.getElementById('format');
+        if (!formatSelect || !defaultFormat) {
+            return;
+        }
+
+        const normalized = String(defaultFormat).toLowerCase();
+        const allowed = Array.from(formatSelect.options).map(option => option.value);
+        if (allowed.includes(normalized)) {
+            formatSelect.value = normalized;
+        }
+    }
+
     async setAppVersion(version) {
         const versionElement = document.getElementById('app-version');
         if (versionElement && version) {
