@@ -7,6 +7,7 @@ import re
 import spotipy
 from urllib.parse import urlparse
 from spotipy.oauth2 import SpotifyClientCredentials
+from spotipy.cache_handler import MemoryCacheHandler
 
 from spotifysaver.config import Config
 from spotifysaver.models import Album, Track, Artist, Playlist
@@ -37,6 +38,7 @@ class SpotifyAPI:
             auth_manager=SpotifyClientCredentials(
                 client_id=Config.SPOTIFY_CLIENT_ID,
                 client_secret=Config.SPOTIFY_CLIENT_SECRET,
+                cache_handler=MemoryCacheHandler(),
             )
         )
         self.logger = get_logger(f"{self.__class__.__name__}")

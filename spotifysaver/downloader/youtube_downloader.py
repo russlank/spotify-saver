@@ -137,21 +137,13 @@ class YouTubeDownloader:
                 str(Config.YTDLP_COOKIES_PATH) if Config.YTDLP_COOKIES_PATH else None
             ),
             "referer": ytm_base_url,
-            "user_agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/91.0.4472.124 Safari/537.36"
-            ),
-            "extractor_args": {
-                "youtube": {
-                    "player_client": ["android"],
-                    "player_skip": ["configs"],
-                }
-            },
+            # Let yt-dlp pick its default YouTube player clients and user agent.
+            # Forcing the "android" client breaks downloads: it now requires a
+            # GVS PO Token, so all audio formats get skipped and only storyboard
+            # images remain ("Requested format is not available").
             "retries": 5,
             "fragment_retries": 5,
             "skip_unavailable_fragments": True,
-            "allow_unplayable_formats": True,
             "force_keyframes_at_cuts": True,
         }
 
