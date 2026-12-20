@@ -235,11 +235,21 @@ class YouTubeDownloader:
         Args:
             album: Album object containing metadata
 
+        Must produce the same directory as ``_get_output_path`` does for the
+        album's tracks, so names are sanitized the same way (e.g. quotes in
+        'Песня из кинофильма "Морозко"' become underscores).
+
         Returns:
             Path: Directory path for the album
         """
-        artist_dir = self.base_dir / album.artists[0]
-        return artist_dir / f"{album.name} ({album.release_date[:4]})"
+        artist_name = self._sanitize_filename(
+            album.artists[0] if album.artists else "Unknown Artist"
+        )
+        album_name = self._sanitize_filename(album.name or "Unknown Album")
+        year = album.release_date[:4] if album.release_date else "Unknown"
+        album_dir = self.base_dir / artist_name / f"{album_name} ({year})"
+        album_dir.mkdir(parents=True, exist_ok=True)
+        return album_dir
 
     def _save_artist_cover(self, url: str):
         """Download and save artist cover art.
@@ -392,7 +402,10 @@ class YouTubeDownloader:
         # Generar NFO después de descargar todos los tracks
         if nfo:
             self.logger.info(f"Generating NFO for album: {album.name}")
-            NFOGenerator.generate(album, output_dir)
+            try:
+                NFOGenerator.generate(album, output_dir)
+            except Exception as e:
+                self.logger.error(f"Error generating NFO for album {album.name}: {e}")
 
         # Download cover art
         if cover and album.cover_url:

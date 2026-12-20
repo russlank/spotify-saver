@@ -147,7 +147,10 @@ class YouTubeDownloaderForCLI(YouTubeDownloader):
         if success > 0:
             output_dir = self._get_album_dir(album)
             if nfo:
-                NFOGenerator.generate(album, output_dir)
+                try:
+                    NFOGenerator.generate(album, output_dir)
+                except Exception as e:
+                    self.logger.error(f"Error generating NFO for album {album.name}: {e}")
             if cover and album.cover_url:
                 self._save_cover_album(album.cover_url, output_dir / "cover.jpg")
 
