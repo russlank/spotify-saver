@@ -38,7 +38,7 @@ def process_track(
 
     # Explain mode: show score breakdown without downloading
     if explain:
-        scorer = ScoreMatchCalculator()
+        scorer = searcher.scorer
         click.secho(f"\n🔍 Explaining matches for track: {track.name}", fg="cyan")
         
         click.secho(f"\n🎵 Track: {track.name}", fg="yellow")
@@ -66,7 +66,7 @@ def process_track(
 
     # Dry run mode: explain matches without downloading
     if dry_run:
-        scorer = ScoreMatchCalculator()
+        scorer = searcher.scorer
         click.secho(f"\n🧪 Dry run for track: {track.name}", fg="cyan")
         result = searcher.search_track(track)
         explanation = scorer.explain_score(result, track, strict=True)

@@ -14,6 +14,8 @@ services:
       # Configuración de la app
       - SPOTIFYSAVER_LOG_LEVEL=${LOG_LEVEL:-INFO}
       - YTDLP_FORMAT=${YTDLP_FORMAT:-best[ext=m4a]/best}
+      # Use looser YouTube matching when a track is not found (default off)
+      - SPOTIFYSAVER_BEST_EFFORT_MATCHING=${SPOTIFYSAVER_BEST_EFFORT_MATCHING:-false}
       # Configurar cookies en directorio escribible
       - YTDLP_COOKIES_PATH=/config/cookies.txt
     volumes:

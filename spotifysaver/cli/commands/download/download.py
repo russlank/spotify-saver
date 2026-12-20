@@ -29,6 +29,12 @@ from spotifysaver.cli.commands.download.track import process_track
 @click.option("--verbose", is_flag=True, help="Show debug output")
 @click.option("--explain", is_flag=True, help="Show score breakdown for each track without downloading (for error analysis)")
 @click.option("--dry-run", is_flag=True, help="Simulate download without saving files")
+@click.option(
+    "--best-effort/--no-best-effort",
+    default=Config.BEST_EFFORT_MATCHING,
+    help="If a track is not found, try looser matching, a search without "
+    "the album name and plain YouTube videos (default: SPOTIFYSAVER_BEST_EFFORT_MATCHING)",
+)
 
 def download(
     spotify_url: str,
@@ -41,6 +47,7 @@ def download(
     verbose: bool,
     explain: bool,
     dry_run: bool,
+    best_effort: bool,
 ):
     """Download music from Spotify URLs via YouTube Music with metadata.
     
@@ -58,13 +65,15 @@ def download(
         bitrate: Audio bitrate in kbps (96, 128, 192, 256)
         verbose: Whether to show detailed debug information
         explain: Whether to show score breakdown for each track without downloading
+        dry_run: Whether to simulate the download without saving files
+        best_effort: Whether to use looser YouTube matching
     """
     LoggerConfig.setup(level="DEBUG" if verbose else "INFO")
 
     try:
         spotify = SpotifyAPI()
-        searcher = YoutubeMusicSearcher()
-        downloader = YouTubeDownloaderForCLI(base_dir=output)
+        searcher = YoutubeMusicSearcher(best_effort=best_effort)
+        downloader = YouTubeDownloaderForCLI(base_dir=output, best_effort=best_effort)
 
         if "album" in spotify_url:
             process_album(

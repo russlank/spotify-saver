@@ -30,6 +30,12 @@ class APIConfig:
         return os.getenv("SPOTIFYSAVER_OUTPUT_DIR", cls.DEFAULT_OUTPUT_DIR)
 
     @classmethod
+    def get_best_effort_matching(cls) -> bool:
+        """Default for best effort matching, from SPOTIFYSAVER_BEST_EFFORT_MATCHING."""
+        value = os.getenv("SPOTIFYSAVER_BEST_EFFORT_MATCHING", "false")
+        return value.strip().lower() in {"1", "true", "yes", "on"}
+
+    @classmethod
     def _extract_format_from_ytdlp(cls, ytdlp_format: str) -> Optional[str]:
         """Extract app output format from a yt-dlp format expression."""
         if not ytdlp_format:

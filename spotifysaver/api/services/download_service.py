@@ -24,6 +24,7 @@ class DownloadService:
         generate_nfo: bool = False,
         output_format: str = "m4a",
         bit_rate: int = 128,
+        best_effort_matching: bool = False,
     ):
         """Initialize the download service.
 
@@ -33,6 +34,8 @@ class DownloadService:
             download_cover: Whether to download cover art
             generate_nfo: Whether to generate NFO files
             output_format: Audio format for downloads
+            bit_rate: Audio bit rate in kbps
+            best_effort_matching: Whether to use looser YouTube matching
         """
         self.output_dir = output_dir or APIConfig.get_output_dir()
         self.download_lyrics = download_lyrics
@@ -44,8 +47,10 @@ class DownloadService:
 
         # Initialize services
         self.spotify = SpotifyAPI()
-        self.searcher = YoutubeMusicSearcher()
-        self.downloader = YouTubeDownloaderForCLI(base_dir=self.output_dir)
+        self.searcher = YoutubeMusicSearcher(best_effort=best_effort_matching)
+        self.downloader = YouTubeDownloaderForCLI(
+            base_dir=self.output_dir, best_effort=best_effort_matching
+        )
 
     async def download_from_url(
         self,

@@ -25,16 +25,18 @@ class YouTubeDownloaderForCLI(YouTubeDownloader):
         image_downloader: Image downloader instance
     """
 
-    def __init__(self, base_dir: str = "Music"):
+    def __init__(self, base_dir: str = "Music", best_effort: Optional[bool] = None):
         """Initialize the YouTube downloader.
 
         Args:
             base_dir: Base directory where music will be downloaded
+            best_effort: Use looser YouTube matching. Defaults to
+                the SPOTIFYSAVER_BEST_EFFORT_MATCHING setting.
         """
         self.logger = get_logger(f"{self.__class__.__name__}")
         self.base_dir = Path(base_dir)
         self.base_dir.mkdir(exist_ok=True)
-        self.searcher = YoutubeMusicSearcher()
+        self.searcher = YoutubeMusicSearcher(best_effort=best_effort)
         self.lrc_client = LrclibAPI()
         self.image_downloader = ImageDownloader()
 

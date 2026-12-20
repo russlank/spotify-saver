@@ -98,6 +98,31 @@ class ApiClient {
         }
     }
 
+    async getDefaultBestEffortMatching() {
+        try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 second timeout
+
+            const response = await fetch(`${this.apiUrl}/config/best_effort_matching`, {
+                signal: controller.signal,
+                method: 'GET',
+                mode: 'cors',
+                cache: 'no-cache'
+            });
+
+            clearTimeout(timeoutId);
+
+            if (response.ok) {
+                const data = await response.json();
+                return Boolean(data.best_effort_matching);
+            }
+            return false;
+        } catch (error) {
+            console.warn('Could not fetch default best effort matching, using fallback:', error);
+            return false;
+        }
+    }
+
     async getAppVersion() {
         try {
             const controller = new AbortController();

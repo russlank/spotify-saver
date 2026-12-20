@@ -23,6 +23,7 @@ class SpotifySaverUI {
                 this.uiManager.updateStatus('API connected and ready', 'success');
                 await this.setDefaultOutputDir();
                 await this.setDefaultOutputFormat();
+                await this.setDefaultBestEffortMatching();
                 await this.loadAppVersion();
             } else {
                 this.uiManager.updateStatus('API not available. Make sure it is running.', 'error');
@@ -112,6 +113,15 @@ class SpotifySaverUI {
             await this.uiManager.setDefaultOutputFormat(defaultFormat);
         } catch (error) {
             console.warn('Could not set default output format:', error);
+        }
+    }
+
+    async setDefaultBestEffortMatching() {
+        try {
+            const enabled = await this.apiClient.getDefaultBestEffortMatching();
+            await this.uiManager.setDefaultBestEffortMatching(enabled);
+        } catch (error) {
+            console.warn('Could not set default best effort matching:', error);
         }
     }
 

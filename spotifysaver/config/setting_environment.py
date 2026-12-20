@@ -59,6 +59,15 @@ class Config:
     # Downloader configuration
     DOWNLOAD_TIMEOUT = os.getenv("DOWNLOAD_TIMEOUT", 10)
 
+    # Best effort matching: when a track is not found on YouTube Music with the
+    # regular strategies, also try looser matching (artist names across
+    # Cyrillic/Latin spellings, titles without "(Remastered)"-style extras),
+    # a search without the album name and, as a last resort, plain YouTube
+    # videos. Finds more tracks at the cost of an occasional wrong match.
+    BEST_EFFORT_MATCHING = os.getenv(
+        "SPOTIFYSAVER_BEST_EFFORT_MATCHING", "false"
+    ).strip().lower() in {"1", "true", "yes", "on"}
+
     @classmethod
     def validate(cls):
         """Validate that critical environment variables are configured.

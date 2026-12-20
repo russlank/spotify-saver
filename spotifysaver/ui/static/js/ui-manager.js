@@ -233,6 +233,13 @@ class UIManager {
         }
     }
 
+    async setDefaultBestEffortMatching(enabled) {
+        const checkbox = document.getElementById('best-effort');
+        if (checkbox) {
+            checkbox.checked = Boolean(enabled);
+        }
+    }
+
     async setAppVersion(version) {
         const versionElement = document.getElementById('app-version');
         if (versionElement && version) {

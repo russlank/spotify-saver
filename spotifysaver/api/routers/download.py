@@ -220,6 +220,7 @@ async def download_task(task_id: str, request: DownloadRequest):
             generate_nfo=request.generate_nfo,
             output_format=request.output_format,
             bit_rate=request.bit_rate,
+            best_effort_matching=request.best_effort_matching,
         )
 
         # Progress callback
@@ -262,3 +263,9 @@ async def get_default_output_dir():
 async def get_default_output_format():
     """Returns the default audio output format."""
     return {"output_format": APIConfig.get_default_format()}
+
+
+@router.get("/config/best_effort_matching")
+async def get_default_best_effort_matching():
+    """Returns whether best effort matching is enabled by default."""
+    return {"best_effort_matching": APIConfig.get_best_effort_matching()}

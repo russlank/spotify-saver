@@ -44,7 +44,7 @@ def process_album(
 
     # Explain mode: show score breakdown without downloading
     if explain:
-        scorer = ScoreMatchCalculator()
+        scorer = searcher.scorer
         click.secho(f"\n🔍 Explaining matches for album: {album.name}", fg="cyan")
 
         for track in album.tracks:
@@ -76,7 +76,7 @@ def process_album(
     if dry_run:
         from spotifysaver.services.score_match_calculator import ScoreMatchCalculator
 
-        scorer = ScoreMatchCalculator()
+        scorer = searcher.scorer
         click.secho(f"\n🧪 Dry run for album: {album.name}", fg="cyan")
 
         for track in album.tracks:

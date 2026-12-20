@@ -42,7 +42,7 @@ def process_playlist(
 
     # Dry run mode: explain matches without downloading
     if dry_run:
-        scorer = ScoreMatchCalculator()
+        scorer = searcher.scorer
         click.secho(f"\n🧪 Dry run for playlist: {playlist.name}", fg="magenta")
 
         for track in playlist.tracks:

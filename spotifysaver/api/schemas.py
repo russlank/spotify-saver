@@ -35,6 +35,13 @@ class DownloadRequest(BaseModel):
     output_dir: Optional[str] = Field(
         default="Music", description="Custom output directory (optional)"
     )
+    best_effort_matching: bool = Field(
+        default_factory=APIConfig.get_best_effort_matching,
+        description=(
+            "When a track is not found with regular matching, try looser "
+            "matching, a search without the album name and plain YouTube videos"
+        ),
+    )
 
 
 class TrackInfo(BaseModel):
