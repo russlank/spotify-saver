@@ -25,6 +25,7 @@ class DownloadService:
         output_format: str = "m4a",
         bit_rate: int = 128,
         best_effort_matching: bool = False,
+        sanitize_names: bool = True,
     ):
         """Initialize the download service.
 
@@ -36,6 +37,7 @@ class DownloadService:
             output_format: Audio format for downloads
             bit_rate: Audio bit rate in kbps
             best_effort_matching: Whether to use looser YouTube matching
+            sanitize_names: Whether to make folder and file names Windows-safe
         """
         self.output_dir = output_dir or APIConfig.get_output_dir()
         self.download_lyrics = download_lyrics
@@ -49,7 +51,9 @@ class DownloadService:
         self.spotify = SpotifyAPI()
         self.searcher = YoutubeMusicSearcher(best_effort=best_effort_matching)
         self.downloader = YouTubeDownloaderForCLI(
-            base_dir=self.output_dir, best_effort=best_effort_matching
+            base_dir=self.output_dir,
+            best_effort=best_effort_matching,
+            sanitize_names=sanitize_names,
         )
 
     async def download_from_url(

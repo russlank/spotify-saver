@@ -24,7 +24,8 @@ class DownloadManager {
             download_lyrics: document.getElementById('include-lyrics').checked,
             download_cover: true, // Always download cover
             generate_nfo: document.getElementById('create-nfo').checked,
-            best_effort_matching: document.getElementById('best-effort')?.checked ?? false
+            best_effort_matching: document.getElementById('best-effort')?.checked ?? false,
+            sanitize_names: document.getElementById('sanitize-names')?.checked ?? true
         };
     }
 

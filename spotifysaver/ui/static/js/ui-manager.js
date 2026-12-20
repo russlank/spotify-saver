@@ -240,6 +240,13 @@ class UIManager {
         }
     }
 
+    async setDefaultSanitizeNames(enabled) {
+        const checkbox = document.getElementById('sanitize-names');
+        if (checkbox) {
+            checkbox.checked = Boolean(enabled);
+        }
+    }
+
     async setAppVersion(version) {
         const versionElement = document.getElementById('app-version');
         if (versionElement && version) {

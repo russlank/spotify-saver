@@ -42,6 +42,13 @@ class DownloadRequest(BaseModel):
             "matching, a search without the album name and plain YouTube videos"
         ),
     )
+    sanitize_names: bool = Field(
+        default_factory=APIConfig.get_sanitize_names,
+        description=(
+            "Make folder and file names valid on Windows (replace < > : \" / \\ | ? * "
+            "with _). When false, only / is replaced"
+        ),
+    )
 
 
 class TrackInfo(BaseModel):

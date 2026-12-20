@@ -221,6 +221,7 @@ async def download_task(task_id: str, request: DownloadRequest):
             output_format=request.output_format,
             bit_rate=request.bit_rate,
             best_effort_matching=request.best_effort_matching,
+            sanitize_names=request.sanitize_names,
         )
 
         # Progress callback
@@ -269,3 +270,9 @@ async def get_default_output_format():
 async def get_default_best_effort_matching():
     """Returns whether best effort matching is enabled by default."""
     return {"best_effort_matching": APIConfig.get_best_effort_matching()}
+
+
+@router.get("/config/sanitize_names")
+async def get_default_sanitize_names():
+    """Returns whether folder and file names are sanitized by default."""
+    return {"sanitize_names": APIConfig.get_sanitize_names()}

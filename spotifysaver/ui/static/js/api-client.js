@@ -123,6 +123,31 @@ class ApiClient {
         }
     }
 
+    async getDefaultSanitizeNames() {
+        try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 second timeout
+
+            const response = await fetch(`${this.apiUrl}/config/sanitize_names`, {
+                signal: controller.signal,
+                method: 'GET',
+                mode: 'cors',
+                cache: 'no-cache'
+            });
+
+            clearTimeout(timeoutId);
+
+            if (response.ok) {
+                const data = await response.json();
+                return data.sanitize_names !== false;
+            }
+            return true;
+        } catch (error) {
+            console.warn('Could not fetch default sanitize names, using fallback:', error);
+            return true;
+        }
+    }
+
     async getAppVersion() {
         try {
             const controller = new AbortController();

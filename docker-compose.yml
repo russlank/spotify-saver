@@ -16,6 +16,8 @@ services:
       - YTDLP_FORMAT=${YTDLP_FORMAT:-best[ext=m4a]/best}
       # Use looser YouTube matching when a track is not found (default off)
       - SPOTIFYSAVER_BEST_EFFORT_MATCHING=${SPOTIFYSAVER_BEST_EFFORT_MATCHING:-false}
+      # Make folder and file names Windows-safe (default on; false keeps names like 'Song "Title"')
+      - SPOTIFYSAVER_SANITIZE_NAMES=${SPOTIFYSAVER_SANITIZE_NAMES:-true}
       # Configurar cookies en directorio escribible
       - YTDLP_COOKIES_PATH=/config/cookies.txt
     volumes:

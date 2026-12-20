@@ -68,6 +68,14 @@ class Config:
         "SPOTIFYSAVER_BEST_EFFORT_MATCHING", "false"
     ).strip().lower() in {"1", "true", "yes", "on"}
 
+    # Sanitize folder and file names so they are valid on Windows too: replace
+    # < > : " / \ | ? * with "_" and long dashes with "-". When disabled, only
+    # characters no filesystem accepts ("/" and NUL) are replaced, keeping
+    # names such as 'Song "Title"' as they are.
+    SANITIZE_NAMES = os.getenv(
+        "SPOTIFYSAVER_SANITIZE_NAMES", "true"
+    ).strip().lower() not in {"0", "false", "no", "off"}
+
     @classmethod
     def validate(cls):
         """Validate that critical environment variables are configured.

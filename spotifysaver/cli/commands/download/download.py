@@ -35,6 +35,12 @@ from spotifysaver.cli.commands.download.track import process_track
     help="If a track is not found, try looser matching, a search without "
     "the album name and plain YouTube videos (default: SPOTIFYSAVER_BEST_EFFORT_MATCHING)",
 )
+@click.option(
+    "--sanitize-names/--no-sanitize-names",
+    default=Config.SANITIZE_NAMES,
+    help='Make folder and file names valid on Windows (replace < > : " \\ | ? * with _). '
+    "With --no-sanitize-names only / is replaced (default: SPOTIFYSAVER_SANITIZE_NAMES, on)",
+)
 
 def download(
     spotify_url: str,
@@ -48,6 +54,7 @@ def download(
     explain: bool,
     dry_run: bool,
     best_effort: bool,
+    sanitize_names: bool,
 ):
     """Download music from Spotify URLs via YouTube Music with metadata.
     
@@ -67,13 +74,16 @@ def download(
         explain: Whether to show score breakdown for each track without downloading
         dry_run: Whether to simulate the download without saving files
         best_effort: Whether to use looser YouTube matching
+        sanitize_names: Whether to make folder and file names Windows-safe
     """
     LoggerConfig.setup(level="DEBUG" if verbose else "INFO")
 
     try:
         spotify = SpotifyAPI()
         searcher = YoutubeMusicSearcher(best_effort=best_effort)
-        downloader = YouTubeDownloaderForCLI(base_dir=output, best_effort=best_effort)
+        downloader = YouTubeDownloaderForCLI(
+            base_dir=output, best_effort=best_effort, sanitize_names=sanitize_names
+        )
 
         if "album" in spotify_url:
             process_album(

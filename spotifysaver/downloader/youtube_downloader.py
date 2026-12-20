@@ -29,15 +29,25 @@ class YouTubeDownloader:
         image_downloader: Image downloader instance
     """
 
-    def __init__(self, base_dir: str = "Music", best_effort: Optional[bool] = None):
+    def __init__(
+        self,
+        base_dir: str = "Music",
+        best_effort: Optional[bool] = None,
+        sanitize_names: Optional[bool] = None,
+    ):
         """Initialize the YouTube downloader.
 
         Args:
             base_dir: Base directory where music will be downloaded
             best_effort: Use looser YouTube matching. Defaults to
                 the SPOTIFYSAVER_BEST_EFFORT_MATCHING setting.
+            sanitize_names: Make folder and file names valid on Windows.
+                Defaults to the SPOTIFYSAVER_SANITIZE_NAMES setting (on).
         """
         self.logger = get_logger(f"{self.__class__.__name__}")
+        self.sanitize_names = (
+            Config.SANITIZE_NAMES if sanitize_names is None else sanitize_names
+        )
         self.base_dir = Path(base_dir)
         self.base_dir.mkdir(exist_ok=True)
         self.searcher = YoutubeMusicSearcher(best_effort=best_effort)
@@ -237,7 +247,7 @@ class YouTubeDownloader:
 
         Must produce the same directory as ``_get_output_path`` does for the
         album's tracks, so names are sanitized the same way (e.g. quotes in
-        'Песня из кинофильма "Морозко"' become underscores).
+        'Song "Title"' become underscores).
 
         Returns:
             Path: Directory path for the album
@@ -286,19 +296,27 @@ class YouTubeDownloader:
             self.logger.error(f"Error downloading cover: {e}")
 
     def _sanitize_filename(self, filename: str) -> str:
-        """Sanitize filename for Windows compatibility.
+        """Make a name usable as a folder or file name.
+
+        With ``sanitize_names`` on (default), names are made valid on Windows:
+        < > : " / \\ | ? * become "_" and long dashes become "-". With it off,
+        only "/" and NUL, which no filesystem accepts, are replaced.
 
         Args:
             filename: Original filename
 
         Returns:
-            str: Sanitized filename safe for Windows
+            str: Usable filename
         """
-        # Replace problematic characters
-        filename = re.sub(r'[<>:"/\\|?*]', "_", filename)
+        if self.sanitize_names:
+            # Replace characters Windows does not allow
+            filename = re.sub(r'[<>:"/\\|?*]', "_", filename)
 
-        # Replace em dash and en dash with regular dash
-        filename = filename.replace("–", "-").replace("—", "-")
+            # Replace em dash and en dash with regular dash
+            filename = filename.replace("–", "-").replace("—", "-")
+        else:
+            # Only what no filesystem accepts
+            filename = filename.replace("/", "_").replace("\0", "")
 
         # Remove multiple spaces and replace with single space
         filename = re.sub(r"\s+", " ", filename)

@@ -24,6 +24,7 @@ class SpotifySaverUI {
                 await this.setDefaultOutputDir();
                 await this.setDefaultOutputFormat();
                 await this.setDefaultBestEffortMatching();
+                await this.setDefaultSanitizeNames();
                 await this.loadAppVersion();
             } else {
                 this.uiManager.updateStatus('API not available. Make sure it is running.', 'error');
@@ -122,6 +123,15 @@ class SpotifySaverUI {
             await this.uiManager.setDefaultBestEffortMatching(enabled);
         } catch (error) {
             console.warn('Could not set default best effort matching:', error);
+        }
+    }
+
+    async setDefaultSanitizeNames() {
+        try {
+            const enabled = await this.apiClient.getDefaultSanitizeNames();
+            await this.uiManager.setDefaultSanitizeNames(enabled);
+        } catch (error) {
+            console.warn('Could not set default sanitize names:', error);
         }
     }
 
